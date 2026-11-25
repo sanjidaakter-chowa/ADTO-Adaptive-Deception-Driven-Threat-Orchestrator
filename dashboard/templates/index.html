@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <title>ADTO | Security Operations Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=pro1">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">A<span>·</span></div><div><strong>ADTO</strong><small>SECURITY OPERATIONS</small></div></div>
+    <div class="workspace-caption">WORKSPACE</div>
+    <nav class="side-nav" aria-label="Primary navigation">
+      <a class="nav-link active" href="#overview"><span class="nav-symbol">▦</span> Overview <span class="nav-mark"></span></a>
+      <a class="nav-link" href="#intelligence"><span class="nav-symbol">◎</span> Threat intelligence</a>
+      <a class="nav-link" href="#events"><span class="nav-symbol">≡</span> Security events</a>
+      <a class="nav-link" href="#mitigation"><span class="nav-symbol">◇</span> Mitigation</a>
+      <a class="nav-link" href="#infrastructure"><span class="nav-symbol">▤</span> Infrastructure</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="side-status"><span class="dot" id="sidebar-dot"></span><span id="sidebar-status">Connecting to telemetry</span></div><div class="sidebar-footnote">LAB NETWORK<br><strong>192.168.56.0/24</strong></div><p>ADTO · Network & Internet Security</p></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left"><button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button><span class="crumb">Security operations</span><span class="slash">/</span><strong>Overview</strong></div>
+      <div class="topbar-right"><div class="refresh-chip"><span class="pulse-dot"></span> AUTO REFRESH <b>2s</b></div><span id="last-update" class="sync-time">Awaiting sync</span><span class="avatar">AD</span></div>
+    </header>
+    <main id="overview" class="content">
+      <section class="page-heading"><div><p class="eyebrow">COMMAND CENTER / LIVE MONITORING</p><h1>Security overview</h1><p class="page-subtitle">Unified visibility across deception sensors, threat activity and firewall enforcement.</p></div><div class="heading-status"><span class="live-indicator"><span class="dot" id="connection-dot"></span><span id="connection">Connecting</span></span><div class="heading-meta">LOCAL SOC · KALI LINUX</div></div></section>
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="metric-card"><div class="metric-top"><span>Security events</span><span class="metric-icon blue">≡</span></div><strong id="total-events" class="metric-value">—</strong><div class="metric-foot">Recorded telemetry events</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Observed source IPs</span><span class="metric-icon purple">◎</span></div><strong id="unique-ips" class="metric-value">—</strong><div class="metric-foot">Distinct monitored sources</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Active kernel bans</span><span class="metric-icon red">⊘</span></div><strong id="active-blocks" class="metric-value">—</strong><div class="metric-foot">Live entries from ipset</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Total mitigations</span><span class="metric-icon green">✓</span></div><strong id="total-blocks" class="metric-value">—</strong><div class="metric-foot">Historical recorded actions</div></article>
+      </section>
+      <section class="split wide-left" id="intelligence">
+        <article class="panel"><div class="panel-heading"><div><h2>Attack activity</h2><p>Recorded events over time · UTC</p></div><span class="panel-tag">LAST 30 ACTIVE MINUTES</span></div><div class="chart-wrap"><canvas id="timeline" role="img" aria-label="Attack activity by minute"></canvas></div><div class="chart-footer"><span><span class="legend-dot cyan"></span> Events per minute</span><span id="timeline-total">No events yet</span></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Sensor distribution</h2><p>Breakdown of observed events</p></div><span class="panel-tag">ALL TIME</span></div><div class="donut-section"><div class="donut" id="sensor-donut"><div class="donut-center"><strong id="sensor-total">0</strong><span>Total events</span></div></div><div class="donut-legend"><div><span class="legend-dot cyan"></span>SSH / Cowrie <strong id="ssh-count">0</strong></div><div><span class="legend-dot violet"></span>HTTP / Flask <strong id="http-count">0</strong></div></div></div><div class="sensor-footnote">Data originates from your SQLite event history</div></article>
+      </section>
+      <section class="split equal" id="infrastructure">
+        <article class="panel"><div class="panel-heading"><div><h2>Infrastructure health</h2><p>TCP reachability of protected services</p></div><span class="panel-tag">CHECKED EVERY 15s</span></div><div class="service-row"><span class="service-icon">⌁</span><div><strong>Cowrie SSH Honeypot</strong><small>192.168.56.1 : 2222</small></div><span id="ssh-status" class="status-pill unknown">CHECKING</span></div><div class="service-row"><span class="service-icon">⌘</span><div><strong>HTTP Honeypot</strong><small>192.168.56.1 : 8080</small></div><span id="http-status" class="status-pill unknown">CHECKING</span></div><div class="service-row"><span class="service-icon">▣</span><div><strong>Genuine Nginx Service</strong><small>192.168.56.1 : 8000</small></div><span id="web-status" class="status-pill unknown">CHECKING</span></div><p class="panel-note">Online means the TCP port responds; it does not prove full application health.</p></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Firewall enforcement</h2><p>Live host kernel statistics</p></div><span class="status-pill unknown" id="firewall-status">CHECKING</span></div><div class="firewall-grid"><div><span>Dropped packets</span><strong id="dropped-packets">—</strong></div><div><span>Dropped bytes</span><strong id="dropped-bytes">—</strong></div><div><span>Matched rules</span><strong id="firewall-rules">—</strong></div><div><span>Source interface</span><strong class="interface">vboxnet0</strong></div></div><p class="panel-note" id="firewall-updated">Awaiting firewall monitor snapshot</p></article>
+      </section>
+      <section class="split equal">
+        <article class="panel"><div class="panel-heading"><div><h2>Attack classification</h2><p>Event types from honeypot telemetry</p></div><span class="panel-tag">EVENT MIX</span></div><div class="class-list" id="classification"><div class="empty">Waiting for classified events</div></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Threat intelligence</h2><p>Last recorded scores by source IP</p></div><span class="panel-tag">TOP SOURCES</span></div><div class="table-scroll"><table><thead><tr><th>Source IP</th><th>Risk score</th><th>Severity</th></tr></thead><tbody id="threat-table"><tr><td colspan="3" class="empty-cell">Waiting for records</td></tr></tbody></table></div><p class="panel-note">Scores are the latest recorded values, not live decay-adjusted scores.</p></article>
+      </section>
+      <section class="panel" id="mitigation"><div class="panel-heading"><div><h2>Active kernel blocklist</h2><p>Currently blocked IP addresses from ipset</p></div><span class="panel-tag">LIVE · 2s SNAPSHOTS</span></div><div class="table-scroll"><table><thead><tr><th>Source IP</th><th>Remaining ban</th><th>Enforcement status</th></tr></thead><tbody id="block-table"><tr><td colspan="3" class="empty-cell">Awaiting firewall status</td></tr></tbody></table></div></section>
+      <section class="panel" id="events"><div class="panel-heading events-title"><div><h2>Security event explorer</h2><p>Search and filter the latest 200 recorded events</p></div><span class="panel-tag">AUTO-UPDATING</span></div><div class="filters"><label class="search-box"><span>⌕</span><input id="search-ip" type="search" placeholder="Search IP, event, user, command…" autocomplete="off" aria-label="Search security events"></label><select id="protocol-filter" aria-label="Filter by protocol"><option value="ALL">All protocols</option><option value="ssh">SSH</option><option value="http">HTTP</option></select><select id="level-filter" aria-label="Filter by severity"><option value="ALL">All severities</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option><option value="CRITICAL">Critical</option></select><span id="event-count" class="result-count">0 events</span></div><div class="table-scroll"><table class="events-table"><thead><tr><th>Timestamp</th><th>Source IP</th><th>Sensor</th><th>Event</th><th>Classification</th><th>Details</th><th>Points</th><th>Score</th><th>Severity</th></tr></thead><tbody id="event-table"><tr><td colspan="9" class="empty-cell">Waiting for events</td></tr></tbody></table></div></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Mitigation audit trail</h2><p>Permanent record of automated block actions</p></div><span class="panel-tag">LATEST 100 ACTIONS</span></div><div class="table-scroll"><table><thead><tr><th>Source IP</th><th>Blocked at</th><th>Scheduled expiration</th><th>Score at block</th><th>Reason</th></tr></thead><tbody id="history-table"><tr><td colspan="5" class="empty-cell">No mitigation history</td></tr></tbody></table></div></section>
+      <footer>ADTO Security Operations Center <span>•</span> Research lab deployment <span>•</span> Data refreshes automatically</footer>
+    </main>
+  </div>
+</div>
+<script defer src="{{ url_for('static', filename='dashboard.js') }}?v=pro1"></script>
+</body>
+</html>

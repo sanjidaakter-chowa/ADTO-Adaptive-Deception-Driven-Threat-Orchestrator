@@ -1,0 +1,60 @@
+services:
+
+  cowrie:
+    image: cowrie/cowrie:3.1.7
+    container_name: adto-cowrie
+
+    ports:
+      - "192.168.56.1:2222:2222"
+
+    volumes:
+      - cowrie_data:/cowrie/cowrie-git/var
+
+    networks:
+      - adto_net
+
+    restart: unless-stopped
+
+  http-honeypot:
+    build: ./honeypots/http
+    container_name: adto-http
+
+    ports:
+      - "192.168.56.1:8080:8080"
+
+    volumes:
+      - http_data:/app/logs
+
+    networks:
+      - adto_net
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    restart: unless-stopped
+
+  webserver:
+    image: nginx:stable-alpine
+    container_name: adto-webserver
+
+    ports:
+      - "192.168.56.1:8000:80"
+
+    volumes:
+      - ./webserver:/usr/share/nginx/html:ro
+
+    networks:
+      - adto_net
+
+    restart: unless-stopped
+
+networks:
+  adto_net:
+    driver: bridge
+
+volumes:
+  cowrie_data:
+  http_data:
