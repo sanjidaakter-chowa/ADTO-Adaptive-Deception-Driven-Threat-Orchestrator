@@ -49,3 +49,36 @@ database/firewall_status.json
 ADTO_Professional_Dashboard.zip
 ADTO_Project_Documentation.docx
 Document.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Runtime databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+database/firewall_status.json
+
+# Honeypot evidence
+logs/
+cowrie.json
+cowrie_full.json
+http_honeypot.json
+analysis/ssh/reports/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local files
+*.zip
+*.bak
+ADTO_Project_Documentation.docx
+Document.txt
